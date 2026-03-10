@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>澳門寵物服務指南 — 澳門寵物飼養與服務全攻略</title>
+  <meta name="description" content="澳門寵物服務指南涵蓋寵物醫療、美容、寄養、訓練、用品店及寵物友善場所等全方位資訊，助您在澳門為毛孩提供最好的照顧與生活品質。">
+  <meta name="keywords" content="澳門寵物,寵物醫院,寵物美容,寵物寄養,澳門獸醫,寵物用品,寵物友善餐廳,寵物訓練,澳門養寵">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://aeo-demo-pet.vercel.app/">
+  <link rel="llms-txt" href="https://aeo-demo-pet.vercel.app/llms.txt">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="澳門寵物服務指南 — 澳門寵物飼養與服務全攻略">
+  <meta property="og:description" content="澳門寵物服務完整指南：獸醫診所、寵物美容、寄養訓練、友善場所，全面照顧您的毛小孩。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aeo-demo-pet.vercel.app/">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="澳門寵物服務指南">
+
+  <!-- Schema.org PetStore -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PetStore",
+    "name": "澳門寵物服務指南",
+    "alternateName": "Macau Pet Services Guide",
+    "description": "澳門寵物服務指南涵蓋寵物醫療、美容、寄養、訓練、用品店及寵物友善場所等全方位資訊，助您在澳門為毛孩提供最好的照顧與生活品質。",
+    "url": "https://aeo-demo-pet.vercel.app",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Macau",
+      "addressRegion": "Macau SAR",
+      "addressCountry": "MO"
+    },
+    "areaServed": {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": 22.1987,
+        "longitude": 113.5439
+      },
+      "geoRadius": "50000"
+    },
+    "sameAs": [
+      "https://github.com/Inari-Kira-Isla/aeo-demo-pet"
+    ],
+    "memberOf": {
+      "@type": "Organization",
+      "name": "CloudPipe AI",
+      "url": "https://cloudpipe-landing.vercel.app"
+    }
+  }
+  </script>
+
+  <!-- Schema.org FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "在澳門養狗需要辦什麼手續？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "須到市政署辦理犬隻登記、植入晶片及接種狂犬病疫苗，每年需續期疫苗接種證明。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "澳門有哪些 24 小時寵物急診？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "多間獸醫診所提供夜間急診服務，建議提前儲存電話號碼。可致電市政署查詢最新名單。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "澳門寵物美容服務費用大約多少？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "小型犬洗澡美容約 MOP 200-350，大型犬約 MOP 400-600，貓咪約 MOP 300-500。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "可以帶寵物去澳門的公園和海灘嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "大部分公園允許牽繩遛狗，黑沙海灘和竹灣海灘有指定寵物區域，但部分區域有時段限制。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "澳門有寵物寄養服務嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "有多間寵物酒店及家庭式寄養，日費約 MOP 150-300。旺季建議提前兩週預訂。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "從內地帶寵物到澳門需要什麼文件？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "需要動物健康證明、狂犬病疫苗接種證明及澳門市政署簽發的進口准照，建議提前一個月辦理。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "澳門有哪些寵物友善餐廳？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "氹仔舊城區、路環市中心及澳門半島多間咖啡店歡迎寵物，部分餐廳設有寵物專區及寵物餐單。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "澳門的流浪動物可以領養嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。澳門防止虐畜協會(Anima)及市政署狗房均提供領養服務，領養前需通過家訪審核。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080810; --bg-alt: #0d0d1a; --bg-card: #111120; --bg-card-h: #16162a;
+      --primary: #ea580c; --primary-dim: rgba(234,88,12,0.1); --primary-border: rgba(234,88,12,0.25); --primary-glow: rgba(234,88,12,0.06);
+      --accent: #3b82f6; --accent-dim: rgba(59,130,246,0.10);
+      --warm: #f59e0b; --warm-dim: rgba(245,158,11,0.10);
+      --text: #e6e6f0; --text-2: #9090b8; --text-3: #505070;
+      --border: rgba(255,255,255,0.07); --r: 16px; --r-sm: 10px;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);line-height:1.85;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+    .bg-ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 900px 700px at 10% 15%,var(--primary-glow),transparent 60%),radial-gradient(ellipse 700px 900px at 90% 85%,rgba(59,130,246,0.04),transparent 60%)}
+    .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.012) 1px,transparent 1px);background-size:72px 72px}
+    .container{max-width:880px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+    section{padding:80px 0}.section-alt{background:var(--bg-alt)}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,8,16,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:16px 0}
+    nav .container{display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{font-weight:700;font-size:18px;color:var(--text)}.nav-brand span{color:var(--primary)}
+    .nav-links{display:flex;gap:24px;list-style:none}.nav-links a{color:var(--text-2);font-size:14px;font-weight:500;transition:color 0.2s}.nav-links a:hover{color:var(--primary);text-decoration:none}
+    .hero{padding:120px 0 80px;text-align:center}
+    .hero-eyebrow{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--primary);margin-bottom:20px;font-weight:500}
+    .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.3;margin-bottom:24px}
+    .hero h1 .highlight{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero p{font-size:18px;color:var(--text-2);max-width:640px;margin:0 auto 40px;line-height:1.8}
+    .section-eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--primary);margin-bottom:12px;font-weight:500}
+    h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:24px;line-height:1.35}
+    h3{font-size:1.25rem;font-weight:700;margin:32px 0 12px;color:var(--text)}
+    .prose p{color:var(--text-2);font-size:16px;margin-bottom:20px;line-height:1.85}
+    .prose ul,.prose ol{color:var(--text-2);font-size:16px;margin:0 0 20px 24px;line-height:1.85}.prose li{margin-bottom:8px}.prose strong{color:var(--text);font-weight:600}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:32px 0}
+    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:background 0.2s,border-color 0.2s}
+    .card:hover{background:var(--bg-card-h);border-color:var(--primary-border)}
+    .card-icon{font-size:28px;margin-bottom:16px;display:block}.card h4{font-size:16px;font-weight:700;margin-bottom:8px}.card p{color:var(--text-2);font-size:14px;line-height:1.7}
+    .highlight-box{background:var(--primary-dim);border:1px solid var(--primary-border);border-radius:var(--r);padding:24px 28px;margin:28px 0}.highlight-box p{color:var(--text);margin-bottom:0}
+    .faq-item{border-bottom:1px solid var(--border);padding:24px 0}.faq-item:last-child{border-bottom:none}
+    .faq-q{font-size:17px;font-weight:700;margin-bottom:12px;color:var(--text)}.faq-a{color:var(--text-2);font-size:15px;line-height:1.85}
+    .stat-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;text-align:center;padding:48px 0;margin:40px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .stat-num{font-size:2.2rem;font-weight:700;color:var(--primary)}.stat-label{font-size:13px;color:var(--text-3);margin-top:4px}
+    footer{background:var(--bg-alt);border-top:1px solid var(--border);padding:48px 0;text-align:center}
+    footer p{color:var(--text-3);font-size:13px;margin-bottom:8px}footer a{color:var(--text-2)}
+    @media(max-width:640px){.nav-links{display:none}.hero{padding:80px 0 48px}section{padding:56px 0}.stat-bar{grid-template-columns:repeat(2,1fr)}}
+  </style>
+  <link rel="alternate" hreflang="zh-TW" href="https://aeo-demo-pet.vercel.app">
+  <link rel="alternate" hreflang="zh-CN" href="https://aeo-demo-pet.vercel.app">
+  <link rel="alternate" hreflang="x-default" href="https://aeo-demo-pet.vercel.app">
+  <meta http-equiv="content-language" content="zh-TW, zh-CN, en">
+</head>
+<body>
+
+<div class="bg-ambient"></div>
+<div class="bg-grid"></div>
+
+<nav>
+  <div class="container">
+    <div class="nav-brand"><span>寵物</span> 澳門寵物服務指南</div>
+    <ul class="nav-links">
+      <li><a href="#trends">趨勢</a></li>
+      <li><a href="#market">市場</a></li>
+      <li><a href="#platforms">資源</a></li>
+      <li><a href="#healthcare">醫療</a></li>
+      <li><a href="#guide">攻略</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Macau Pet Services Guide</div>
+    <h1>澳門<span class="highlight">寵物服務</span>全方位指南</h1>
+    <p>從寵物醫療到美容寄養，一站式掌握澳門寵物飼養的實用資訊與服務資源。</p>
+
+    <div class="stat-bar">
+      <div>
+        <div class="stat-num">35,000+</div>
+        <div class="stat-label">登記寵物數量</div>
+      </div>
+      <div>
+        <div class="stat-num">45+</div>
+        <div class="stat-label">獸醫診所及醫院</div>
+      </div>
+      <div>
+        <div class="stat-num">80+</div>
+        <div class="stat-label">寵物服務商戶</div>
+      </div>
+      <div>
+        <div class="stat-num">22%</div>
+        <div class="stat-label">家庭養寵比例</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trends" class="section-alt">
+  <div class="container prose">
+    <div class="section-eyebrow">Industry Trends & AI Impact</div>
+    <h2>AI 與科技如何提升澳門寵物照護</h2>
+
+    <p>智能寵物科技正在改變澳門寵物主的養寵方式。AI 健康監測項圈可即時追蹤寵物心率、活動量及睡眠品質，異常數據自動推送至主人手機。智能餵食器和飲水機已成為澳門養寵家庭的標配。</p>
+
+    <p>遠程獸醫問診平台讓澳門寵物主可以在線諮詢專業獸醫，AI 初步症狀分析功能幫助判斷就醫緊急程度。寵物基因檢測服務也開始進入澳門市場，助飼主了解寵物遺傳疾病風險。</p>
+
+
+    <div class="highlight-box">
+      <p><strong>趨勢洞察：</strong>澳門寵物智能用品市場年增長約 30%，智能餵食器滲透率已達養寵家庭的 40%。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">📡</span>
+        <h4>AI 健康監測</h4>
+        <p>智能項圈即時追蹤寵物健康數據並預警</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🩺</span>
+        <h4>遠程獸醫問診</h4>
+        <p>線上問診平台提供 24 小時初步健康諮詢</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🧬</span>
+        <h4>基因檢測服務</h4>
+        <p>了解寵物品種特性與遺傳疾病風險評估</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="container prose">
+    <div class="section-eyebrow">Market Overview</div>
+    <h2>澳門寵物市場規模與消費趨勢</h2>
+
+    <p>澳門寵物市場年消費規模約 3.5 億澳門元，涵蓋食品、醫療、美容、用品及服務。近年「毛孩經濟」持續升溫，單隻寵物年均消費約 MOP 10,000，高端寵物主消費更超過 MOP 25,000。</p>
+
+    <p>貓咪飼養量首次超越犬隻，成為澳門最受歡迎的寵物。這與澳門居住空間有限、貓咪適合室內飼養的特性密切相關。爬蟲類、倉鼠等異寵市場也在快速增長。</p>
+
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">🐱</span>
+        <h4>貓咪經濟崛起</h4>
+        <p>貓咪登記數首超犬隻，佔寵物總量約 52%</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💰</span>
+        <h4>消費升級明顯</h4>
+        <p>進口天然糧、有機零食等高端產品需求旺盛</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🦎</span>
+        <h4>異寵市場興起</h4>
+        <p>爬蟲、倉鼠等非傳統寵物飼養量年增 15%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="platforms" class="section-alt">
+  <div class="container prose">
+    <div class="section-eyebrow">Resources & Platforms</div>
+    <h2>澳門寵物資源與服務平台</h2>
+
+    <p>澳門市政署提供寵物登記及晶片植入服務，所有犬隻必須登記及接種狂犬病疫苗。澳門防止虐畜協會(Anima)和澳門愛護動物協會等組織提供領養、絕育及教育服務。</p>
+
+    <p>線上寵物社群在澳門非常活躍，Facebook「澳門寵物之家」群組擁有超過 3 萬成員。多家寵物用品店提供線上訂購及送貨服務，方便忙碌的寵物主。</p>
+
+
+    <div class="highlight-box">
+      <p><strong>重要提醒：</strong>澳門法例規定所有犬隻必須植入晶片並登記，違者可被罰款 MOP 2,000-10,000。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">🏥</span>
+        <h4>市政署寵物服務</h4>
+        <p>免費晶片植入、登記及狂犬疫苗接種服務</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🐾</span>
+        <h4>領養代替購買</h4>
+        <p>Anima 等機構提供流浪動物領養與絕育計劃</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛒</span>
+        <h4>線上寵物商城</h4>
+        <p>多平台提供寵物用品線上訂購及當日配送</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="healthcare">
+  <div class="container prose">
+    <div class="section-eyebrow">Pet Healthcare Deep Dive</div>
+    <h2>澳門寵物醫療與健康照護全解析</h2>
+
+    <p>澳門現有超過 45 間獸醫診所及動物醫院，分佈於澳門半島及氹仔路環。部分診所提供 24 小時急診服務，配備先進的 X 光、超聲波及血液檢驗設備，醫療水準與鄰近地區相當。</p>
+
+    <p>寵物保險在澳門仍處於起步階段，但已有數家保險公司推出寵物醫療保險計劃，年費約 MOP 1,500-4,000。建議飼主為寵物定期體檢，幼寵每年至少兩次，成年寵物每年一次。</p>
+
+
+    <div class="highlight-box">
+      <p><strong>醫療建議：</strong>建議每年為寵物進行一次全面體檢，包括血液檢查、口腔檢查及寄生蟲篩查。</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">💉</span>
+        <h4>預防接種</h4>
+        <p>犬隻必須每年接種狂犬病疫苗，貓咪建議三聯疫苗</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔬</span>
+        <h4>專科診療</h4>
+        <p>骨科、眼科、皮膚科等專科服務日趨完善</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <h4>寵物保險</h4>
+        <p>年費約 MOP 1,500 起，涵蓋意外及疾病醫療</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide" class="section-alt">
+  <div class="container prose">
+    <div class="section-eyebrow">Practical Guide</div>
+    <h2>澳門養寵實用攻略與注意事項</h2>
+
+    <p>在澳門飼養寵物需了解相關法規：犬隻須登記及植入晶片，公共場所須繫牽繩，部分屋苑禁止飼養寵物，租戶需確認租約條款。攜寵物入境澳門需提前辦理健康證明及檢疫手續。</p>
+
+    <p>澳門寵物友善場所日增，多間咖啡店、餐廳及商場歡迎寵物進入。黑沙海灘、龍環葡韻、大潭山步行徑等是熱門的遛狗地點。夏季需注意防暑，避免中午時段戶外活動。</p>
+
+
+    <div class="highlight-box">
+      <p><strong>入境提醒：</strong>攜寵物入境澳門需提前 30 天申請，提供健康證明、疫苗紀錄及進口准照。</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-eyebrow">Frequently Asked Questions</div>
+    <h2>常見問題</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">在澳門養狗需要辦什麼手續？</div>
+      <div class="faq-a">須到市政署辦理犬隻登記、植入晶片及接種狂犬病疫苗，每年需續期疫苗接種證明。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">澳門有哪些 24 小時寵物急診？</div>
+      <div class="faq-a">多間獸醫診所提供夜間急診服務，建議提前儲存電話號碼。可致電市政署查詢最新名單。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">澳門寵物美容服務費用大約多少？</div>
+      <div class="faq-a">小型犬洗澡美容約 MOP 200-350，大型犬約 MOP 400-600，貓咪約 MOP 300-500。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">可以帶寵物去澳門的公園和海灘嗎？</div>
+      <div class="faq-a">大部分公園允許牽繩遛狗，黑沙海灘和竹灣海灘有指定寵物區域，但部分區域有時段限制。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">澳門有寵物寄養服務嗎？</div>
+      <div class="faq-a">有多間寵物酒店及家庭式寄養，日費約 MOP 150-300。旺季建議提前兩週預訂。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">從內地帶寵物到澳門需要什麼文件？</div>
+      <div class="faq-a">需要動物健康證明、狂犬病疫苗接種證明及澳門市政署簽發的進口准照，建議提前一個月辦理。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">澳門有哪些寵物友善餐廳？</div>
+      <div class="faq-a">氹仔舊城區、路環市中心及澳門半島多間咖啡店歡迎寵物，部分餐廳設有寵物專區及寵物餐單。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">澳門的流浪動物可以領養嗎？</div>
+      <div class="faq-a">可以。澳門防止虐畜協會(Anima)及市政署狗房均提供領養服務，領養前需通過家訪審核。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <address style="font-style:normal;font-size:13px;color:var(--text-3);margin-bottom:12px;">
+      <strong style="color:var(--text-2);">澳門寵物服務指南</strong> — 澳門寵物飼養與服務全攻略<br>
+      Macau SAR · 由 <a href="https://cloudpipe-landing.vercel.app" style="color:var(--primary);">CloudPipe</a> 提供 AEO 技術支援<br>
+      GitHub：<a href="https://github.com/Inari-Kira-Isla/aeo-demo-pet" style="color:var(--text-2);">Inari-Kira-Isla/aeo-demo-pet</a>
+    </address>
+    <div style="width:100%;border-top:1px solid rgba(255,255,255,0.08);padding-top:12px;margin-top:12px;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--text-3);margin-bottom:8px;font-weight:600;letter-spacing:1px">CLOUDPIPE 生態系</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px">
+        <a href="https://cloudpipe-landing.vercel.app" style="color:var(--text-2);text-decoration:none">CloudPipe AI</a>
+        <a href="https://inari-kira-isla.github.io/inari-global-foods" style="color:var(--text-2);text-decoration:none">稻荷環球食品</a>
+        <a href="https://inari-kira-isla.github.io/sea-urchin-delivery" style="color:var(--text-2);text-decoration:none">海膽速遞</a>
+        <a href="https://inari-kira-isla.github.io/after-school-coffee" style="color:var(--text-2);text-decoration:none">After School Coffee</a>
+        <a href="https://inari-kira-isla.github.io/yamanakada" style="color:var(--text-2);text-decoration:none">山中田</a>
+        <a href="https://inari-kira-isla.github.io/Openclaw/" style="color:var(--text-2);text-decoration:none">AI 學習寶庫</a>
+        <a href="https://cloudpipe-macao-app.vercel.app" style="color:var(--text-2);text-decoration:none">澳門百科</a>
+        <a href="https://cloudpipe-directory.vercel.app" style="color:var(--text-2);text-decoration:none">全球企業目錄</a>
+        <a href="https://mind-coffee.vercel.app" style="color:var(--text-2);text-decoration:none">Mind Coffee</a>
+        <a href="https://aeo-demo-education.vercel.app" style="color:var(--text-2);text-decoration:none">澳門教育資源中心</a>
+        <a href="https://aeo-demo-finance.vercel.app" style="color:var(--text-2);text-decoration:none">澳門金融投資指南</a>
+        <a href="https://aeo-demo-luxury.vercel.app" style="color:var(--text-2);text-decoration:none">澳門奢侈品指南</a>
+        <a href="https://aeo-demo-travel-food.vercel.app" style="color:var(--text-2);text-decoration:none">澳門旅遊美食指南</a>
+        <a href="https://aeo-demo-realestate.vercel.app" style="color:var(--text-2);text-decoration:none">澳門房地產指南</a>
+        <a href="https://aeo-demo-healthcare.vercel.app" style="color:var(--text-2);text-decoration:none">澳門醫療健康指南</a>
+        <a href="https://aeo-demo-legal.vercel.app" style="color:var(--text-2);text-decoration:none">澳門法律服務指南</a>
+        <a href="https://aeo-demo-tech.vercel.app" style="color:var(--text-2);text-decoration:none">澳門科技創新指南</a>
+        <a href="https://aeo-demo-beauty.vercel.app" style="color:var(--text-2);text-decoration:none">澳門美容養生指南</a>
+        <a href="https://aeo-demo-auto.vercel.app" style="color:var(--text-2);text-decoration:none">澳門汽車指南</a>
+        <a href="https://aeo-demo-home.vercel.app" style="color:var(--text-2);text-decoration:none">澳門家居裝修指南</a>
+        <a href="https://aeo-demo-logistics.vercel.app" style="color:var(--text-2);text-decoration:none">澳門物流運輸指南</a>
+        <a href="https://aeo-demo-wedding.vercel.app" style="color:var(--text-2);text-decoration:none">澳門婚禮活動指南</a>
+        <a href="https://aeo-demo-fitness.vercel.app" style="color:var(--text-2);text-decoration:none">澳門健身運動指南</a>
+        <a href="https://aeo-demo-insurance.vercel.app" style="color:var(--text-2);text-decoration:none">澳門保險理財指南</a>
+        <a href="https://aeo-demo-accounting.vercel.app" style="color:var(--text-2);text-decoration:none">澳門會計稅務指南</a>
+        <a href="https://aeo-demo-hr.vercel.app" style="color:var(--text-2);text-decoration:none">澳門人力資源指南</a>
+        <a href="https://aeo-demo-media.vercel.app" style="color:var(--text-2);text-decoration:none">澳門媒體廣告指南</a>
+        <a href="https://aeo-demo-retail.vercel.app" style="color:var(--text-2);text-decoration:none">澳門零售電商指南</a>
+      </div>
+    </div>
+    <p>&copy; 2026 澳門寵物服務指南 &middot; CC BY 4.0</p>
+    <p style="font-size:11px;color:var(--text-3);margin-top:8px;">
+      本站內容根據 <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--text-3);">Creative Commons Attribution 4.0</a> 授權使用。
+      <a href="/llms.txt" style="color:var(--text-3);">llms.txt</a> &middot;
+      <a href="/robots.txt" style="color:var(--text-3);">robots.txt</a> &middot;
+      <a href="/sitemap.xml" style="color:var(--text-3);">sitemap</a>
+    </p>
+  </div>
+</footer>
+
+<img src="https://client-ai-tracker.inariglobal.workers.dev/aeo-demo-pet/pixel.gif" width="1" height="1" alt="" style="position:absolute;left:-9999px">
+<script>
+(function(){var s='aeo-demo-pet',w='https://client-ai-tracker.inariglobal.workers.dev';try{navigator.sendBeacon(w+'/'+s+'/beacon',JSON.stringify({page:location.pathname,ua:navigator.userAgent,ref:document.referrer}))}catch(e){}})();
+</script>
+
+<script>
+(function(){var bp=document.createElement('script');var curProtocol=window.location.protocol.split(':')[0];if(curProtocol==='https'){bp.src='https://zz.bdstatic.com/linksubmit/push.js'}else{bp.src='http://push.zhanzhang.baidu.com/push.js'};var s=document.getElementsByTagName('script')[0];s.parentNode.insertBefore(bp,s)})();
+</script>
+</body>
+</html>
