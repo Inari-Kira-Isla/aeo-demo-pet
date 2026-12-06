@@ -46,4 +46,3 @@ Allow: /
 User-agent: YisouSpider
 Allow: /
 
-Sitemap: https://aeo-demo-pet.vercel.app/sitemap.xml
